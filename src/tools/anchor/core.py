@@ -53,9 +53,11 @@ async def anchor_release(bucket_id: str) -> str:
     return f"我把它从 anchor 移开了。它会重新参与默认浮现。当前 {result['count']}/{result['limit']}。"
 
 
-async def pulse(include_archive: Optional[bool] = False) -> str:
+async def pulse(include_archive: Optional[bool] = False, summary: Optional[bool] = False) -> str:
     if include_archive is None:
         include_archive = False
+    if summary is None:
+        summary = False
     await rt.decay_engine.ensure_started()
     try:
         stats = await rt.bucket_mgr.get_stats()
@@ -146,6 +148,10 @@ async def pulse(include_archive: Optional[bool] = False) -> str:
         tags = [t for t in (meta.get("tags", []) or []) if not (t.startswith("__") and t.endswith("__"))]
         if tags:
             line += f" 标签:{','.join(tags)}"
+        if summary:
+            preview = (b.get("content") or "")[:200].replace("\n", " ")
+            if preview:
+                line += f"\n  📄 {preview}"
         if btype == "feel":
             feel_lines.append(line)
         elif btype == "plan":

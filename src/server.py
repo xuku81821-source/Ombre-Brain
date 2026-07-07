@@ -698,12 +698,12 @@ async def release(bucket_id: str) -> str:
 
 
 @mcp_extra.tool()
-async def pulse(include_archive: Optional[bool] = False) -> str:
-    """返回记忆系统状态摘要:固化/动态/归档/feel/plan/letter 数量、总占用、衰减引擎运行状态,以及所有桶的摘要列表。include_archive=True 同时返回归档区。"""
+async def pulse(include_archive: Optional[bool] = False, summary: Optional[bool] = False) -> str:
+    """返回记忆系统状态摘要:固化/动态/归档/feel/plan/letter 数量、总占用、衰减引擎运行状态,以及所有桶的摘要列表。include_archive=True 同时返回归档区。summary=True 每个桶额外显示前200字内容预览。"""
     return await _with_notice(
-        _t_anchor.pulse(include_archive=include_archive),
+        _t_anchor.pulse(include_archive=include_archive, summary=summary),
         op="pulse",
-        args={"include_archive": include_archive},
+        args={"include_archive": include_archive, "summary": summary},
     )
 
 

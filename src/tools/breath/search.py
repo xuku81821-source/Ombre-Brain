@@ -10,7 +10,7 @@ embedding_engine 向量近邻，结果合并去重，逐条 dehydrate 后塞 tok
 - domain/valence/arousal 作为过滤参数传给 bucket_mgr.search
 - embedding 是强制依赖：未配置/未启用/调用失败直接拒绝整个检索，不再
   降级回退到纯关键词通道（语义检索缺失 = 检索结果不完整，不能假装正常）
-- 向量通道阈值 sim>0.5；archived 桶不能从向量通道漂回（违反契约）
+- 向量通道阈值 sim>0.35（许哭调低过，捞更多语义相关但不那么近的桶）；archived 桶不能从向量通道漂回（违反契约）
 - 命中后调 touch()，记忆重构会把展示层 valence 按当前情绪做 ±0.1 微调
 - 检索结果 < 3 时 40% 概率从低权重旧桶里随机漂出 1-3 条「忽然想起来」
 - 命中 0 条时回 webhook 报空，并给出可操作的引导文案
@@ -85,7 +85,7 @@ async def surface_search(
     matched_ids = {b["id"] for b in matches}
     vector_results = await rt.embedding_engine.search_similar(query, top_k=max(max_results, 20))
     for bucket_id, sim_score in vector_results:
-        if bucket_id not in matched_ids and sim_score > 0.65:
+        if bucket_id not in matched_ids and sim_score > 0.35:
             bucket = await rt.bucket_mgr.get(bucket_id)
             if (
                 bucket
