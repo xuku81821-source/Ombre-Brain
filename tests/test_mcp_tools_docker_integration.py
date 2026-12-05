@@ -150,7 +150,7 @@ EXPECTED_TOOL_PROPERTIES = {
     },
     "anchor": {"bucket_id"},
     "release": {"bucket_id"},
-    "pulse": {"include_archive"},
+    "pulse": {"include_archive", "summary"},
     "plan": {"content", "status", "related_bucket", "weight", "why_remembered"},
     "letter_write": {
         "author", "content", "user_name", "title", "date", "ai_name",
